@@ -1,5 +1,5 @@
 // Permite abrir la app sin internet. Con internet, siempre usa la versión más nueva.
-const CACHE = 'gastos-lc-v2';
+const CACHE = 'gastos-lc-v4';
 const ARCHIVOS = ['./', 'manifest.webmanifest', 'overpass.woff2', 'icon-192.png', 'icon-512.png', 'icon-maskable.png'];
 
 self.addEventListener('install', e => {
