@@ -1,5 +1,5 @@
 // Permite abrir la app sin internet. Con internet, siempre usa la versión más nueva.
-const CACHE = 'gastos-lc-v1';
+const CACHE = 'gastos-lc-v2';
 const ARCHIVOS = ['./', 'manifest.webmanifest', 'overpass.woff2', 'icon-192.png', 'icon-512.png', 'icon-maskable.png'];
 
 self.addEventListener('install', e => {
@@ -18,7 +18,7 @@ self.addEventListener('fetch', e => {
   e.respondWith((async () => {
     const c = await caches.open(CACHE);
     try {
-      const r = await fetch(e.request);
+      const r = await fetch(e.request, { cache: 'no-cache' });
       if (r.ok) e.waitUntil(c.put(clave, r.clone()));
       return r;
     } catch (err) {

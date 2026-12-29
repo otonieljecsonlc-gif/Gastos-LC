@@ -2,40 +2,40 @@
 <html lang="es"><head><meta charset="utf-8">
 <title>Gastos LC</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#064e3b">
+<meta name="theme-color" content="#04382b">
 <meta name="description" content="Control de gastos personal">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
 @font-face{font-family:Overpass;src:url(overpass.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:light dark;--bg:light-dark(#f6fbf7,#0a1712);--sea:#064e3b;--ac:light-dark(#047857,#4ade80);--ink:light-dark(#10261d,#e9f6ef);--mut:light-dark(#466056,#a3bdb1);--line:light-dark(#cfe0d6,#28443a);--card:light-dark(#fff,#11251d);--alert:light-dark(#c40f70,#ff7dbb);--personal:light-dark(#0f6d8a,#5cc4e0);--trabajo:light-dark(#a8551b,#eb9a5e);--casa:light-dark(#4a4a9c,#aeb0ff)}
+:root{color-scheme:light dark;--bg:light-dark(#f6fbf7,#0a1712);--sea:#04382b;--ac:light-dark(#065f46,#34c777);--ink:light-dark(#10261d,#e9f6ef);--mut:light-dark(#466056,#a3bdb1);--line:light-dark(#cfe0d6,#28443a);--card:light-dark(#fff,#11251d);--alert:light-dark(#c40f70,#ff7dbb);--personal:light-dark(#0f6d8a,#5cc4e0);--trabajo:light-dark(#a8551b,#eb9a5e);--casa:light-dark(#4a4a9c,#aeb0ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
-h1,h2,h3,p{margin:0}h2{font-size:24px;line-height:1.15;font-weight:800}h3{font-size:18px}
-button,input{font:inherit;color:inherit;min-height:44px;border-radius:8px}button{cursor:pointer;border:1px solid var(--line);background:var(--card);padding:6px 14px}
-input{width:100%;border:1px solid var(--mut);background:var(--card);padding:8px 12px}input[type=checkbox]{width:22px;min-height:22px;accent-color:var(--ac)}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.45 Overpass,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+h1,h2,h3,p{margin:0}h2{font-size:20px;line-height:1.15;font-weight:800}h3{font-size:16px}
+button,input{font:inherit;color:inherit;min-height:40px;border-radius:8px}button{cursor:pointer;border:1px solid var(--line);background:var(--card);padding:4px 12px}
+input{width:100%;border:1px solid var(--mut);background:var(--card);padding:6px 11px}input[type=checkbox]{width:22px;min-height:22px;accent-color:var(--ac)}
 :focus-visible{outline:3px solid var(--alert);outline-offset:2px}
-.w{max-width:1080px;margin:auto;padding-inline:max(16px,4vw)}.row{display:flex;gap:10px;align-items:center}.row>button,.li>button{flex-shrink:0}.sp{justify-content:space-between}.wrap{flex-wrap:wrap}.mut{color:var(--mut);font-size:14px}.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.w{max-width:1080px;margin:auto;padding-inline:max(16px,4vw)}.row{display:flex;gap:10px;align-items:center}.row>button,.li>button{flex-shrink:0}.sp{justify-content:space-between}.wrap{flex-wrap:wrap}.mut{color:var(--mut);font-size:13px}.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 .main{background:var(--ac);color:var(--bg);border-color:var(--ac);font-weight:600}.on{background:var(--c,var(--ac));color:var(--bg);border-color:transparent;font-weight:600}.bad{color:var(--alert);font-weight:600}
-.bar{height:12px;border-radius:6px;background:light-dark(#13242e1f,#ffffff24);overflow:hidden}.bar i{display:block;height:100%;background:var(--c);border-radius:6px}
+.bar{height:10px;border-radius:6px;background:light-dark(#13242e1f,#ffffff24);overflow:hidden}.bar i{display:block;height:100%;background:var(--c);border-radius:6px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-header{background:var(--sea);color:#fff;padding-block:16px;border-bottom:4px solid #a3e635}header button{padding-inline:12px;background:#ffffff1f;border-color:#ffffff40}#av{color:#ffd3e6}#av:not(:empty){padding-top:8px}header h1{white-space:nowrap;font-size:21px;font-weight:800;line-height:1.1}
-#total{font-size:clamp(40px,11vw,60px);font-weight:800;line-height:1.1}
+header{background:var(--sea);color:#fff;padding-block:12px;border-bottom:4px solid #a3e635}header button{padding-inline:12px;background:#ffffff1f;border-color:#ffffff40}#av{color:#ffd3e6}#av:not(:empty){padding-top:8px}header h1{white-space:nowrap;font-size:19px;font-weight:800;line-height:1.1}
+#total{font-size:clamp(34px,9.5vw,52px);font-weight:800;line-height:1.1}
 #grupos{display:grid;gap:8px;margin-top:16px}#grupos button{background:none;border:0;padding:6px 0;text-align:left;display:grid;gap:5px;width:100%}
 #msg{padding:10px 0 0;font-weight:600}
 @media(min-width:680px){#grupos{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}}
 </style>
 <header><div class="w">
-<div class="row sp wrap"><h1 class="row" style="gap:9px"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true" style="flex:none"><rect width="40" height="40" rx="10" fill="#a3e635"/><path d="M8 25h5v7H8zM17.5 21h5v11h-5zM27 17h5v15h-5z" fill="#064e3b"/><path d="M8 18l8-6 5 3.5L31 8M25 7.500h6.500V14" fill="none" stroke="#064e3b" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></svg>Gastos LC</h1><div class="row" style="gap:6px"><button id="ant" aria-label="Mes anterior">‹</button><b id="mes"></b><button id="sig" aria-label="Mes siguiente">›</button></div></div>
+<div class="row sp wrap"><h1 class="row" style="gap:9px"><svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true" style="flex:none"><rect width="40" height="40" rx="10" fill="#a3e635"/><path d="M8 25h5v7H8zM17.5 21h5v11h-5zM27 17h5v15h-5z" fill="#064e3b"/><path d="M8 18l8-6 5 3.5L31 8M25 7.500h6.500V14" fill="none" stroke="#064e3b" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></svg>Gastos LC</h1><div class="row" style="gap:6px"><button id="ant" aria-label="Mes anterior">‹</button><b id="mes"></b><button id="sig" aria-label="Mes siguiente">›</button></div></div>
 <p id="av" class="bad"></p><p id="msg" role="status">Cargando tus gastos…</p>
 </div></header>
 <style>
-main{padding-block:24px}#movimientos{display:grid;gap:36px}form{display:grid;gap:16px}fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}legend{font-weight:600;padding:0 0 6px}label.f{display:grid;gap:6px;font-weight:600}label.f input{font-weight:400}
-#monto{font-size:32px;font-weight:800;height:64px}#gs button{flex:1;padding-inline:6px}
+main{padding-block:20px}#movimientos{display:grid;gap:36px}form{display:grid;gap:13px;font-size:13.5px}fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}legend{font-weight:600;padding:0 0 6px}label.f{display:grid;gap:6px;font-weight:600}label.f input{font-weight:400}
+#monto{font-size:25px;font-weight:800;height:52px}#gs button{flex:1;padding-inline:6px}
 @media(min-width:780px){#movimientos{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px}}
 .sub{display:grid;gap:4px;padding:7px 0}.blk{margin-top:18px}
 </style>
@@ -53,10 +53,11 @@ main{padding-block:24px}#movimientos{display:grid;gap:36px}form{display:grid;gap
 </form>
 <div id="movs"><h2>Movimientos del mes</h2><div class="row wrap" id="filt" style="margin:14px 0"></div><input id="q" type="search" placeholder="Buscar" aria-label="Buscar en movimientos"><div id="lista"></div></div>
 </section>
-<style>.li{display:flex;gap:12px;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);background:none;border-radius:0;padding:10px 0;text-align:left}.li>span:first-child,.li>div:first-child{flex:1}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:7px}.dia{margin-top:20px;font-size:15px}</style>
+<style>.li{display:flex;gap:12px;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);background:none;border-radius:0;padding:10px 0;text-align:left}.li>span:first-child,.li>div:first-child{flex:1}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:7px}.dia{margin-top:18px;font-size:14px}</style>
 <section id="resumen" hidden><h2>Resumen de gastos</h2><div id="total" class="n" style="margin-top:10px;color:var(--ac)">L 0.00</div><p class="mut" id="usd"></p><div id="grupos"></div><h2 style="margin-top:36px">En qué se fue</h2><div id="desg"></div></section>
 <section id="fijos" hidden><h2>Gastos fijos</h2><p class="mut">Se anotan solos cuando llega su día, al abrir la app.</p><div id="lf"></div><button id="nf" class="main" style="margin-top:18px">Agregar gasto fijo</button></section>
 <section id="ajustes" hidden><h2>Ajustes</h2><div id="aj"></div>
+<div class="lim"><h3>Excel</h3><p class="mut">Descarga todos tus gastos, de todos los meses, en un archivo de Excel.</p><div class="row"><button id="excel" class="main">Exportar a Excel</button></div></div>
 <div class="lim"><h3>Copia de respaldo</h3><p class="mut">Tus gastos están solo en este teléfono. Si borras los datos de Chrome o cambias de teléfono, se pierden. Saca una copia de vez en cuando y guárdala en Drive o en tu correo.</p><div class="row wrap"><button id="sacar" class="main">Sacar copia</button><button id="traer">Restaurar copia</button></div><input type="file" id="arch" accept=".json,application/json" aria-label="Archivo de respaldo" hidden></div></section>
 </main>
 <style>nav{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;gap:4px;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));z-index:2}nav button{border:0;flex:1;max-width:170px;padding:6px 0;font-size:13px;background:none}nav .on{background:var(--ac)}
@@ -188,6 +189,28 @@ async function iniciar(){
  refC.onSnapshot(s=>{if(s.exists)cfg=JSON.parse(JSON.stringify(s.data()));if(!s.metadata.fromCache){okC=true;estado();generar()}todo()},muerto);
  colF.onSnapshot(s=>{if(gen)return;fijos=datos(s);if(!s.metadata.fromCache){okF=true;estado();generar()}verFijos()},muerto);
  verMes(mes)}
+
+// ---------- Exportar a Excel ----------
+// Un .xlsx es un ZIP con archivos XML adentro. Aquí se arma a mano, sin librerías.
+const crc=b=>{let c=-1;for(const x of b){c^=x;for(let k=0;k<8;k++)c=c>>>1^(c&1?0xEDB88320:0)}return~c>>>0};
+const zip=fs=>{const E=new TextEncoder(),out=[],dir=[];let pos=0,nd=0;
+ for(const[n,t]of fs){const nb=E.encode(n),b=E.encode(t),c=crc(b);
+  const cab=(sig,ext)=>{const v=new DataView(new ArrayBuffer(ext?46:30)),o=ext?2:0;v.setUint32(0,sig,true);if(ext)v.setUint16(4,20,true);v.setUint16(4+o,20,true);v.setUint16(6+o,0x800,true);v.setUint16(12+o,33,true);v.setUint32(14+o,c,true);v.setUint32(18+o,b.length,true);v.setUint32(22+o,b.length,true);v.setUint16(26+o,nb.length,true);if(ext)v.setUint32(42,pos,true);return new Uint8Array(v.buffer)};
+  dir.push(cab(0x02014b50,true),nb);nd+=46+nb.length;out.push(cab(0x04034b50,false),nb,b);pos+=30+nb.length+b.length}
+ const f=new DataView(new ArrayBuffer(22));f.setUint32(0,0x06054b50,true);f.setUint16(8,fs.length,true);f.setUint16(10,fs.length,true);f.setUint32(12,nd,true);f.setUint32(16,pos,true);
+ return new Blob([...out,...dir,f],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})};
+const libro=a=>{const X=t=>esc(String(t).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]/g,'')),t=(v,s=0)=>`<c t="inlineStr" s="${s}"><is><t xml:space="preserve">${X(v)}</t></is></c>`,n=(v,s)=>`<c s="${s}"><v>${v}</v></c>`;
+ const H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',M='http://schemas.openxmlformats.org/',W=M+'spreadsheetml/2006/main',R=M+'officeDocument/2006/relationships',P=M+'package/2006/',u=a.length+1;
+ const dia=f=>{const[y,m,d]=f.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5+25569};
+ const filas=a.map(x=>'<row>'+n(dia(x.f),2)+t(G[x.g]||'')+t(subN(x))+t(x.nota||'')+t(x.cur)+n(x.monto,3)+(x.cur==='L'?'<c s="3"/>':n(x.tasa||T$(),3))+n(Math.round(enL(x)*100)/100,3)+t(x.fijo?'Sí':'No')+'</row>').join('');
+ return zip([['[Content_Types].xml',H+`<Types xmlns="${P}content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`],
+ ['_rels/.rels',H+`<Relationships xmlns="${P}relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+ ['xl/workbook.xml',H+`<workbook xmlns="${W}" xmlns:r="${R}"><sheets><sheet name="Gastos" sheetId="1" r:id="rId1"/></sheets></workbook>`],
+ ['xl/_rels/workbook.xml.rels',H+`<Relationships xmlns="${P}relationships"><Relationship Id="rId1" Type="${R}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${R}/styles" Target="styles.xml"/></Relationships>`],
+ ['xl/styles.xml',H+`<styleSheet xmlns="${W}"><numFmts count="1"><numFmt numFmtId="164" formatCode="dd/mm/yyyy"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF065F46"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="4" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs></styleSheet>`],
+ ['xl/worksheets/sheet1.xml',H+`<worksheet xmlns="${W}"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${[12,12,20,32,10,14,10,18,12].map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData><row>${['Fecha','Grupo','Subdivisión','Descripción','Moneda','Monto','Tasa','Total en lempiras','Gasto fijo'].map(h=>t(h,1)).join('')}</row>${filas}</sheetData><autoFilter ref="A1:I${u}"/></worksheet>`]])};
+$('excel').onclick=()=>{try{const a=Object.values(almacen.leer().gastos).sort((a,b)=>a.f.localeCompare(b.f)||(a.ts||0)-(b.ts||0));if(!a.length)return toast('Aún no hay gastos para exportar.');
+ const l=document.createElement('a');l.href=URL.createObjectURL(libro(a));l.download='gastos-lc-'+hoy()+'.xlsx';l.click();setTimeout(()=>URL.revokeObjectURL(l.href),60000);toast('Excel listo con '+a.length+(a.length===1?' gasto':' gastos')+'. Búscalo en tus descargas.')}catch(e){toast('No se pudo crear el Excel. Intenta de nuevo.')}};
 
 // ---------- Copia de respaldo ----------
 $('sacar').onclick=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'gastos-lc',fecha:hoy(),datos:almacen.leer()},null,1)],{type:'application/json'}));a.download='gastos-lc-respaldo-'+hoy()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);toast('Copia lista. Búscala en tus descargas.')}catch(e){falla(e)}};
